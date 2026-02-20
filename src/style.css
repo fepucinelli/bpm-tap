@@ -268,6 +268,9 @@ body {
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
 
   background: radial-gradient(
     circle at 35% 35%,
@@ -320,6 +323,10 @@ body {
   margin-top: 0.3rem;
   text-transform: uppercase;
   pointer-events: none;
+}
+
+#tap-btn:focus-visible {
+  outline: none;
 }
 
 #tap-btn:active,
