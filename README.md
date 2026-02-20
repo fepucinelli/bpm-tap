@@ -2,6 +2,8 @@
 
 > Tap to the beat — get the tempo instantly.
 
+**Live:** https://bpm-tap-ten.vercel.app
+
 A minimal, keyboard-friendly BPM (Beats Per Minute) counter. Click the button or press **Space** in sync with any music; the app averages your last 8 tap intervals and displays the tempo in real time. Built with vanilla TypeScript and Vite.
 
 ![BPM Tap preview](./public/og-image.svg)
