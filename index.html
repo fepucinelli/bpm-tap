@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ─── Primary SEO ──────────────────────────────────── -->
+    <title>BPM Tap — Tap to Find the Tempo</title>
+    <meta name="description" content="Tap to find the BPM of any song. Click or press Space to the beat — tempo calculated instantly from your last 8 taps." />
+    <meta name="keywords" content="bpm, tap tempo, beats per minute, metronome, music tempo, bpm counter, tap bpm" />
+    <meta name="author" content="Felipe Pucinelli" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://bpm-tap.vercel.app/" />
+
+    <!-- ─── Open Graph (Facebook, LinkedIn, iMessage…) ──── -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://bpm-tap.vercel.app/" />
+    <meta property="og:title"       content="BPM Tap — Tap to Find the Tempo" />
+    <meta property="og:description" content="Tap to the beat. Get the BPM instantly. Clean, keyboard-friendly tempo tool for musicians." />
+    <meta property="og:image"       content="https://bpm-tap.vercel.app/og-image.svg" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"   content="BPM Tap app — dark cosmic interface showing 128 BPM" />
+    <meta property="og:locale"      content="en_US" />
+    <meta property="og:site_name"   content="BPM Tap" />
+
+    <!-- ─── Twitter / X Card ────────────────────────────── -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="BPM Tap — Tap to Find the Tempo" />
+    <meta name="twitter:description" content="Tap to the beat. Get the BPM instantly. Clean, keyboard-friendly tempo tool for musicians." />
+    <meta name="twitter:image"       content="https://bpm-tap.vercel.app/og-image.svg" />
+    <meta name="twitter:image:alt"   content="BPM Tap app — dark cosmic interface showing 128 BPM" />
+
+    <!-- ─── PWA / Theme ─────────────────────────────────── -->
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="BPM Tap" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BPM Tap" />
+
+    <!-- ─── Favicons ────────────────────────────────────── -->
+    <link rel="icon"             href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest"         href="/site.webmanifest" />
+
+    <!-- ─── Structured Data ─────────────────────────────── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BPM Tap",
+      "url": "https://bpm-tap.vercel.app/",
+      "description": "Tap to find the BPM of any song. Click or press Space to the beat — tempo calculated instantly from your last 8 taps.",
+      "applicationCategory": "MusicApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": {
+        "@type": "Person",
+        "name": "Felipe Pucinelli",
+        "url": "https://github.com/fepucinelli"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <!-- Star field & ambient background -->
+    <div id="stars"></div>
+    <div id="nebula"></div>
+
+    <!-- Screen flash overlay -->
+    <div id="screen-flash"></div>
+
+    <div id="app">
+
+      <!-- Wordmark -->
+      <div id="logo">
+        <span></span>
+        BPM Tap
+        <span></span>
+      </div>
+
+      <!-- BPM readout -->
+      <div id="bpm-display">
+        <div id="bpm-number" class="dim" aria-live="polite" aria-label="Current BPM">—</div>
+        <div id="bpm-label">beats per minute</div>
+
+        <!-- Confidence / stability bar -->
+        <div id="confidence-wrap" role="meter" aria-label="Tap consistency" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div id="confidence-bar"></div>
+        </div>
+
+        <!-- Tap count indicators -->
+        <div id="tap-dots" role="list" aria-label="Recent taps"></div>
+      </div>
+
+      <!-- Tap button -->
+      <div id="btn-area">
+        <div id="orbit-ring"></div>
+        <div id="pulse-ring"></div>
+
+        <button id="tap-btn" aria-label="Tap to set BPM">
+          <span class="btn-label">
+            TAP
+            <span class="btn-hint">or press space</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div id="controls">
+        <button id="reset-btn" aria-label="Reset BPM">Reset</button>
+        <p id="hint-text"></p>
+      </div>
+
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

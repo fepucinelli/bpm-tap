@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Syne:wght@400;600;700&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --bg-void:        #03050e;
+  --bg-deep:        #060a1a;
+  --bg-mid:         #0c1230;
+  --navy-border:    #131d48;
+
+  --purple-core:    #4c1d95;
+  --purple-mid:     #6d28d9;
+  --purple-bright:  #7c3aed;
+  --purple-accent:  #8b5cf6;
+  --purple-glow:    #a78bfa;
+  --purple-pale:    #c4b5fd;
+  --purple-shimmer: rgba(139, 92, 246, 0.15);
+
+  --text-primary:   #ede9fe;
+  --text-secondary: #7c6ea8;
+  --text-dim:       #362e5a;
+
+  --btn-size:       260px;
+  --btn-inner-size: 220px;
+  --font-display:   'Big Shoulders Display', sans-serif;
+  --font-ui:        'Syne', sans-serif;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  position: relative;
+  cursor: default;
+  user-select: none;
+}
+
+/* ─── Star Field ────────────────────────────────────────── */
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  50%       { opacity: var(--brightness, 0.6); }
+}
+
+/* ─── Nebula Gradient ───────────────────────────────────── */
+#nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(76, 29, 149, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(109, 40, 217, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(30, 15, 80, 0.4) 0%, transparent 60%);
+}
+
+/* ─── Layout ────────────────────────────────────────────── */
+#app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1.5rem;
+}
+
+/* ─── Logo / Wordmark ───────────────────────────────────── */
+#logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+  opacity: 0.5;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--purple-pale);
+}
+
+#logo span {
+  width: 20px;
+  height: 1px;
+  background: var(--purple-pale);
+  display: inline-block;
+}
+
+/* ─── BPM Display ───────────────────────────────────────── */
+#bpm-display {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+#bpm-number {
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 22vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+  position: relative;
+
+  /* Subtle glow on the text */
+  text-shadow:
+    0 0 80px rgba(167, 139, 250, 0.3),
+    0 0 160px rgba(139, 92, 246, 0.15);
+}
+
+#bpm-number.pulse-flash {
+  animation: number-flash 0.12s ease-out;
+}
+
+@keyframes number-flash {
+  0%   { transform: scale(1.04); text-shadow: 0 0 120px rgba(167, 139, 250, 0.7), 0 0 200px rgba(139, 92, 246, 0.4); }
+  100% { transform: scale(1);    text-shadow: 0 0 80px rgba(167, 139, 250, 0.3), 0 0 160px rgba(139, 92, 246, 0.15); }
+}
+
+#bpm-number.dim {
+  color: var(--text-dim);
+  text-shadow: none;
+}
+
+#bpm-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.45em;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+}
+
+/* ─── Confidence Bar ────────────────────────────────────── */
+#confidence-wrap {
+  width: 140px;
+  height: 2px;
+  background: var(--navy-border);
+  border-radius: 2px;
+  margin: 1.4rem auto 0;
+  overflow: hidden;
+}
+
+#confidence-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--purple-mid), var(--purple-glow));
+  border-radius: 2px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+#confidence-bar.full {
+  background: linear-gradient(90deg, var(--purple-accent), #c4b5fd);
+}
+
+/* ─── Tap Counter Dots ──────────────────────────────────── */
+#tap-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  margin-top: 1.2rem;
+  height: 8px;
+}
+
+.tap-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--text-dim);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tap-dot.filled {
+  background: var(--purple-accent);
+  border-color: var(--purple-glow);
+  transform: scale(1.2);
+}
+
+.tap-dot.filled.recent {
+  background: var(--purple-glow);
+  box-shadow: 0 0 6px var(--purple-glow);
+}
+
+/* ─── Tap Button Area ───────────────────────────────────── */
+#btn-area {
+  position: relative;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* Outer pulse ring — beats at current BPM */
+#pulse-ring {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(139, 92, 246, 0);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1);
+}
+
+#pulse-ring.active {
+  opacity: 1;
+  animation: beat var(--beat-interval, 500ms) ease-out infinite;
+}
+
+@keyframes beat {
+  0%   { border-color: rgba(167, 139, 250, 0.8); transform: scale(1);    opacity: 1; }
+  60%  { border-color: rgba(139, 92, 246, 0.3);  transform: scale(1.25); opacity: 0.4; }
+  100% { border-color: rgba(139, 92, 246, 0);    transform: scale(1.5);  opacity: 0; }
+}
+
+/* Decorative orbit ring */
+#orbit-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid var(--navy-border);
+  pointer-events: none;
+}
+
+/* The actual button */
+#tap-btn {
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  background: radial-gradient(
+    circle at 35% 35%,
+    #16204a 0%,
+    #0a0f28 60%,
+    #050814 100%
+  );
+
+  box-shadow:
+    0 0 0 1.5px var(--navy-border),
+    0 0 40px rgba(109, 40, 217, 0.2),
+    0 0 80px rgba(76, 29, 149, 0.1),
+    inset 0 1px 0 rgba(167, 139, 250, 0.08),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
+
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+#tap-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(167, 139, 250, 0.07) 0%,
+    transparent 60%
+  );
+}
+
+#tap-btn .btn-label {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: var(--purple-pale);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  transition: color 0.08s ease;
+}
+
+#tap-btn .btn-hint {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+#tap-btn:active,
+#tap-btn.pressing {
+  transform: scale(0.94);
+  box-shadow:
+    0 0 0 1.5px var(--purple-bright),
+    0 0 60px rgba(139, 92, 246, 0.6),
+    0 0 120px rgba(109, 40, 217, 0.35),
+    0 0 200px rgba(76, 29, 149, 0.2),
+    inset 0 0 40px rgba(139, 92, 246, 0.15),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5);
+}
+
+#tap-btn:active .btn-label,
+#tap-btn.pressing .btn-label {
+  color: #e9e3fc;
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.3), rgba(139, 92, 246, 0));
+  transform: scale(0);
+  animation: ripple-expand 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple-expand {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ─── Bottom Controls ───────────────────────────────────── */
+#controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+#reset-btn {
+  background: none;
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.4rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+#reset-btn:hover {
+  border-color: var(--purple-accent);
+  color: var(--purple-pale);
+  background: rgba(139, 92, 246, 0.06);
+}
+
+#hint-text {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ─── Screen flash on tap ───────────────────────────────── */
+#screen-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 70%,
+    rgba(109, 40, 217, 0.12) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+#screen-flash.flash {
+  animation: screen-flash-anim 0.3s ease-out;
+}
+
+@keyframes screen-flash-anim {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 400px) {
+  :root {
+    --btn-size: 220px;
+    --btn-inner-size: 180px;
+  }
+}
+
+@media (max-height: 700px) {
+  #app {
+    gap: 0;
+    padding: 1rem;
+  }
+  #logo { margin-bottom: 1.5rem; }
+  #btn-area { margin-top: 1.5rem; }
+  #controls { margin-top: 1.5rem; }
+}

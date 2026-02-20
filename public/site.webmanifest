@@ -1,0 +1,18 @@
+{
+  "name": "BPM Tap",
+  "short_name": "BPM Tap",
+  "description": "Tap to find the BPM of any song. Click or press Space to the beat — the tempo appears instantly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#03050e",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["music", "utilities"]
+}
